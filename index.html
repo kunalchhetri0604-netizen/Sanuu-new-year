@@ -1,169 +1,444 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b24">
-<title>A Little World for Sanu</title>
+<title>For My Sanu ❤️</title>
+
 <style>
-:root{--bg:#100b24;--pink:#ff8ecb;--lav:#c7a2ff;--white:#fff4fb}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052 0%,#17102d 42%,#090817 100%);color:var(--white);font-family:Georgia,serif;overflow-x:hidden}
-button{font:inherit;cursor:pointer}
-#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 3s infinite ease-in-out alternate}
-@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
-main{position:relative;z-index:1}
-section{min-height:100svh;padding:76px 22px;display:flex;align-items:center;justify-content:center;text-align:center}
-.hero{flex-direction:column;gap:20px}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#e7c9ff}
-h1{font-size:clamp(42px,10vw,86px);line-height:1.02;margin:8px 0;text-shadow:0 0 32px #e58bff88}
-h2{font-size:clamp(30px,7vw,48px);margin:0 0 18px}
-p{font-size:clamp(16px,3.8vw,19px);line-height:1.7;color:#f0dff6;max-width:650px;margin:10px auto}
-.glow{color:#ffb6df}
-.primary,.editbtn{border:1px solid #f8b6e6aa;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,#e56ab2,#8d62d8);color:white;box-shadow:0 10px 35px #d65ca955}
-.heart-wrap{height:150px;display:grid;place-items:center;perspective:600px}
-.heart{font-size:100px;filter:drop-shadow(0 0 25px #ff6fbb);animation:float 3s ease-in-out infinite;transform-style:preserve-3d}
-@keyframes float{50%{transform:translateY(-16px) rotateY(18deg) rotateX(-8deg)}}
-.scrollhint{font:11px Arial,sans-serif;letter-spacing:.18em;color:#c9b2df;margin-top:30px}
-.panel{width:min(760px,100%);padding:30px 24px;border:1px solid #e8b8ff44;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 25px 80px #0005;backdrop-filter:blur(10px)}
-.memories{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:25px}
-.memory{min-height:155px;padding:20px;border-radius:20px;background:linear-gradient(145deg,#5b356e99,#241a45dd);border:1px solid #e9c1ff44;transform:perspective(600px) rotateX(2deg);box-shadow:0 14px 28px #0004}
-.memory .date{font:11px Arial,sans-serif;letter-spacing:.15em;color:#ffb5dc;text-transform:uppercase}
-.memory h3{font-size:22px;margin:12px 0 8px}
-.memory p{font-size:14px;line-height:1.5;margin:0}
-.envelope{width:min(330px,85vw);height:210px;margin:28px auto;position:relative;perspective:900px;cursor:pointer}
-.envbody{position:absolute;inset:0;background:linear-gradient(135deg,#f6a6d1,#a77ae1);border-radius:12px;box-shadow:0 18px 45px #0006}
-.flap{position:absolute;top:0;left:0;width:100%;height:60%;background:#ffd1e9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
-.letter{position:absolute;left:8%;width:84%;height:85%;bottom:5%;background:#fff8fc;color:#5b365f;border-radius:8px;padding:20px 16px;transition:transform .8s;z-index:2;overflow:auto}
-.envelope.open .flap{transform:rotateX(180deg);z-index:1}
-.envelope.open .letter{transform:translateY(-100px)}
-.letter p{color:#5b365f;font-size:15px;line-height:1.55}
-.tap{font:12px Arial,sans-serif;color:#ead4fa}
-footer{padding:30px;text-align:center;color:#bba7d0;font:11px Arial,sans-serif;letter-spacing:.12em}
-#editor{display:none;position:fixed;inset:0;z-index:20;background:#100b24f5;overflow:auto;padding:24px}
-#editor .panel{margin:30px auto;text-align:left}
-label{display:block;font:12px Arial,sans-serif;color:#e9c9ff;margin:16px 0 6px}
-input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #9d79bd;background:#211735;color:white;font:15px Arial,sans-serif}
-textarea{min-height:85px;resize:vertical}
-.editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.secondary{border:1px solid #c9a8e5;border-radius:999px;padding:12px 18px;background:transparent;color:white}
-.edit-open{position:fixed;right:14px;bottom:14px;z-index:10;border:1px solid #ffffff44;background:#211735dd;color:white;border-radius:999px;padding:10px 14px;font:12px Arial,sans-serif}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #090d20;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+.page {
+  min-height: 100vh;
+  padding: 45px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#intro {
+  background: radial-gradient(ellipse at bottom, #24234b, #080b1b 75%);
+  overflow: hidden;
+  position: relative;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, white, transparent),
+    radial-gradient(1px 1px at 50% 60%, white, transparent),
+    radial-gradient(2px 2px at 85% 75%, white, transparent),
+    radial-gradient(1px 1px at 30% 80%, white, transparent);
+  background-size: 190px 190px;
+  animation: twinkle 4s infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+h1 { color: #ffd5e7; }
+.subtitle {
+  color: #e8d9f4;
+  line-height: 1.8;
+  max-width: 500px;
+}
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  background: linear-gradient(135deg, #ff9bc5, #c7a6ff);
+  color: #24152e;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 12px;
+}
+button:active { transform: scale(.96); }
+.rocket {
+  font-size: 75px;
+  display: inline-block;
+  margin: 20px;
+  animation: float 2s infinite ease-in-out;
+}
+@keyframes float {
+  50% { transform: translateY(-13px) rotate(-5deg); }
+}
+.launching { animation: launch 1.5s forwards; }
+@keyframes launch {
+  to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+}
+.hidden { display: none !important; }
+
+#main {
+  background: linear-gradient(#11162d, #24152e);
+}
+.section {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 55px;
+  padding: 15px;
+}
+.section h2 {
+  color: #ffd6e7;
+  font-size: 29px;
+}
+.timeline-card, .photo-card {
+  background: #ffffff12;
+  border: 1px solid #ffffff25;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 22px auto;
+  max-width: 480px;
+  box-shadow: 0 8px 25px #0004;
+}
+.date {
+  color: #ffb6d2;
+  font-size: 14px;
+}
+.photo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 15px;
+  margin-bottom: 17px;
+}
+.photo-card p, .timeline-card p {
+  color: #f0dfeb;
+  line-height: 1.8;
+}
+.envelopes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+.envelope {
+  width: 145px;
+  min-height: 115px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ffd1e4, #c9b4ff);
+  color: #42264b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform .4s;
+  box-shadow: 0 7px 20px #0005;
+}
+.envelope:hover { transform: translateY(-8px) rotate(-3deg); }
+.envelope span { font-size: 38px; }
+.promise {
+  background: #ffffff15;
+  border: 1px solid #ffffff30;
+  padding: 20px;
+  border-radius: 18px;
+  max-width: 480px;
+  margin: 20px auto;
+  line-height: 1.8;
+  color: #ffe4ef;
+}
+#final {
+  background: radial-gradient(ellipse at center, #39204a, #090d20 75%);
+  min-height: 100vh;
+}
+.big-heart {
+  font-size: 100px;
+  animation: heartbeat 1.4s infinite;
+}
+@keyframes heartbeat {
+  50% { transform: scale(1.15); }
+}
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+footer {
+  color: #d9b9d5;
+  padding: 25px;
+  font-size: 13px;
+}
 </style>
 </head>
-  
-<section style="padding: 55px 20px; text-align: center; background: linear-gradient(180deg, #10152b, #24152e); color: white;">
-
-  <h2 style="font-size: 30px; color: #ffd6e7; margin-bottom: 12px;">
-    Our Little Memories 📸
-  </h2>
-
-  <p style="color: #f5dce9; margin-bottom: 35px;">
-    Some moments deserve to be kept forever ❤️
-  </p>
-
-  <div style="max-width: 420px; margin: 30px auto;">
-    <img src="IMG-20261026-WA0119.jpg"
-         style="width: 100%; border-radius: 18px; box-shadow: 0 5px 25px #0008;">
-    <h3>One of my favourite moments ✨</h3>
-    <p style="line-height: 1.8; color: #f5dce9;">
-      Every little moment with you becomes a memory worth keeping.
-      Even the simplest days become special when I look back at them.
-    </p>
-  </div>
-
-  <div style="max-width: 420px; margin: 40px auto;">
-    <img src="IMG_20261106_143909010_HDR.jpg"
-         style="width: 100%; border-radius: 18px; box-shadow: 0 5px 25px #0008;">
-    <h3>10th May 2026 — A day to remember 🌷</h3>
-    <p style="line-height: 1.8; color: #f5dce9;">
-      I wish I could pause certain moments and experience them all over again.
-      This is one of those memories I'll always treasure.
-    </p>
-  </div>
-
-  <div style="max-width: 420px; margin: 40px auto;">
-    <img src="IMG-20261026-WA0150.jpg"
-         style="width: 100%; border-radius: 18px; box-shadow: 0 5px 25px #0008;">
-    <h3>Forever in my memories 🧿</h3>
-    <p style="line-height: 1.8; color: #f5dce9;">
-      No matter how much time passes, I hope we always keep collecting
-      little moments like these together.
-    </p>
-  </div>
-
-</section>
 
 <body>
-<div id="stars"></div>
-<main>
-<section class="hero">
-<div class="eyebrow">a tiny universe made just for you</div>
-<div class="heart-wrap"><div class="heart">💗</div></div>
-<h1>For <span class="glow" id="nameHero">Sanuuu</span></h1>
-<p id="intro">A new year, a little magic, and one person who makes ordinary moments feel special.</p>
-<button class="primary" onclick="document.querySelector('#memories').scrollIntoView()">open your little surprise ✨</button>
-<div class="scrollhint">SCROLL DOWN, MY FAVOURITE PERSON ↓</div>
+
+<canvas id="fireworks"></canvas>
+
+<!-- OPENING PAGE -->
+<section id="intro" class="page">
+  <div class="stars"></div>
+  <div style="position:relative;z-index:2">
+    <p style="color:#ffbed9;letter-spacing:4px">A LITTLE SURPRISE FOR YOU</p>
+    <h1 style="font-size:clamp(34px,8vw,55px)">
+      Happy New Year 2027
+    </h1>
+    <p class="subtitle">
+      To my Sanu ❤️<br>
+      I made something special for you.
+      Are you ready for a little journey through our memories?
+    </p>
+    <div class="rocket" id="rocket">🚀</div>
+    <br>
+    <button id="launchButton" onclick="startJourney()">
+      Launch our little journey ✨
+    </button>
+  </div>
 </section>
-<section id="memories">
-<div class="panel">
-<div class="eyebrow">little pieces of us</div>
-<h2>Our <span class="glow">2026</span> memories</h2>
-<p>Some days become memories before we even realise how precious they are.</p>
-<div class="memories" id="memoryGrid">
-<div class="memory"><div class="date">16 May</div><h3>Our little beginning</h3><p>The day our story started getting closer.</p></div>
-<div class="memory"><div class="date">21 May</div><h3>Our special day</h3><p>The day we became us. A date I'll always keep close.</p></div>
-<div class="memory"><div class="date">10 June</div><h3>Our first meetup</h3><p>Finally getting to meet and make a memory beyond the chats.</p></div>
-<div class="memory"><div class="date">6 November</div><h3>Café date</h3><p>A little time together, a shared drink, and a day worth remembering.</p></div>
-<div class="memory"><div class="date">13–15 November</div><h3>Concert days</h3><p>Meeting you and spending those lovely days together.</p></div>
-<div class="memory"><div class="date">All year long</div><h3>Every little thing</h3><p>School days, lunch breaks, silly talks, and all our tiny moments.</p></div>
-</div>
-</div>
-</section>
-<section>
-<div class="panel">
-<div class="eyebrow">a little note for you</div>
-<h2>Open when you're ready 💌</h2>
-<p class="tap">tap the envelope to open your letter</p>
-<div class="envelope" id="envelope" onclick="this.classList.toggle('open')">
-<div class="envbody"></div>
-<div class="letter"><p id="letterText">Happy New Yearrr, my Sanuuu. I hope this year brings you peace, love, and all the happiness you deserve. I hope we make more memories, laugh lots, and keep choosing each other through every season. Thank you for making my year so special. Here's to more little moments and beautiful days together. I love youuu. ❤️</p></div>
-<div class="flap"></div>
-</div>
-<p>Made with lots of love <span class="glow">just for you</span> 🧿</p>
-</div>
-</section>
-<section>
-<div class="panel">
-<div class="heart-wrap"><div class="heart">❤️</div></div>
-<h2>Here's to <span class="glow">ussss</span></h2>
-<p id="ending">New year, same favourite person. I hope we get a thousand more reasons to smile together.</p>
-<div class="eyebrow">happy new year · 2027</div>
-</div>
-</section>
+
+<!-- MEMORIES PAGE -->
+<main id="main" class="hidden">
+
+  <section class="page">
+    <div class="section">
+      <h1>Our Little Universe 🌙</h1>
+      <p class="subtitle">
+        Every little moment has a place in my heart.
+        Here's a tiny collection of memories I never want to lose.
+      </p>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section">
+    <h2>Our Story Together 💗</h2>
+
+    <div class="timeline-card">
+      <div class="date">10th May 2026 🌷</div>
+      <h3>A memory worth keeping</h3>
+      <p>
+        Some dates become special in ways words cannot explain.
+        This is one I want to keep close forever.
+      </p>
+    </div>
+
+    <div class="timeline-card">
+      <div class="date">16th May 2026 ✨</div>
+      <h3>A little closer</h3>
+      <p>
+        The little moments, the conversations and the memories
+        started becoming something I wanted to hold on to.
+      </p>
+    </div>
+
+    <div class="timeline-card">
+      <div class="date">21st May 2026 ❤️</div>
+      <h3>The beginning of us</h3>
+      <p>
+        A date that will always have a special place in my heart.
+        I'm grateful that our story began.
+      </p>
+    </div>
+  </section>
+
+  <!-- PHOTO MEMORIES -->
+  <section class="section">
+    <h2>Our Little Memories 📸</h2>
+    <p class="subtitle">Some moments deserve to be kept forever.</p>
+
+    <div class="photo-card">
+      <img src="IMG-20261026-WA0119.jpg"
+           alt="Our first photo memory">
+      <h3>A favourite memory ✨</h3>
+      <p>
+        Every little moment with you becomes a memory worth keeping.
+        Even the simplest days feel special when I look back at them.
+      </p>
+    </div>
+
+    <div class="photo-card">
+      <img src="IMG_20261106_143909010_HDR.jpg"
+           alt="A special day together">
+      <h3>A day to remember 🌷</h3>
+      <p>
+        I wish I could pause certain moments and experience them
+        all over again. This is one of those memories I'll treasure.
+      </p>
+    </div>
+
+    <div class="photo-card">
+      <img src="IMG-20261026-WA0150.jpg"
+           alt="Another favourite memory">
+      <h3>Forever in my memories 🧿</h3>
+      <p>
+        No matter how much time passes, I hope we always keep
+        collecting little moments like these together.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROMISE ENVELOPES -->
+  <section class="section">
+    <h2>Three Little Promises 💌</h2>
+    <p class="subtitle">
+      There are three little envelopes waiting for you.
+      Tap each one to open it.
+    </p>
+
+    <div class="envelopes">
+      <div class="envelope" onclick="openPromise(0)">
+        <span>💌</span>
+        <b>Promise 1</b>
+      </div>
+      <div class="envelope" onclick="openPromise(1)">
+        <span>💌</span>
+        <b>Promise 2</b>
+      </div>
+      <div class="envelope" onclick="openPromise(2)">
+        <span>💌</span>
+        <b>Promise 3</b>
+      </div>
+    </div>
+
+    <div id="promiseText" class="promise hidden"></div>
+  </section>
+
+  <section class="page">
+    <h2>And one last thing... 💗</h2>
+    <p class="subtitle">
+      Our journey isn't just about the memories we've made.
+      It's also about all the little moments still waiting for us.
+    </p>
+    <button onclick="showFinal()">
+      One last surprise ✨
+    </button>
+  </section>
+
 </main>
-<button class="edit-open" onclick="openEditor()">✎ edit this surprise</button>
-<div id="editor">
-<div class="panel">
-<div class="eyebrow">personalise your page</div><h2>Edit your surprise ✨</h2>
-<p style="font-size:14px">Change the words below, then press save. Your edits stay in this browser on this device. To make permanent changes to the file, edit the HTML too.</p>
-<label>Her name</label><input id="eName" value="Sanuuu">
-<label>Opening message</label><textarea id="eIntro">A new year, a little magic, and one person who makes ordinary moments feel special.</textarea>
-<label>Love letter</label><textarea id="eLetter"></textarea>
-<label>Final message</label><textarea id="eEnding"></textarea>
-<div class="editor-actions"><button class="primary" onclick="saveEdits()">save changes</button><button class="secondary" onclick="closeEditor()">close</button><button class="secondary" onclick="resetEdits()">reset text</button></div>
-</div>
-</div>
+
+<!-- FINAL PAGE -->
+<section id="final" class="page hidden">
+  <div class="stars"></div>
+  <div style="position:relative;z-index:2">
+    <div class="big-heart">❤️</div>
+    <h1 style="font-size:clamp(35px,8vw,55px)">
+      Happy New Year
+    </h1>
+    <h2 style="color:#ffd6e7">My Sanu 🧿</h2>
+    <p class="subtitle">
+      May this new year bring us more laughter,
+      more beautiful memories and countless reasons to smile.
+      <br><br>
+      Thank you for being a part of my story.
+      Here's to another year of us. ❤️
+    </p>
+    <div class="rocket">🚀</div>
+    <br>
+    <button onclick="celebrateAgain()">
+      More fireworks! 🎆
+    </button>
+  </div>
+</section>
+
+<footer>
+  Made with love and a little bit of magic ❤️
+</footer>
+
 <script>
-const starBox=document.getElementById('stars');
-for(let i=0;i<95;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.opacity=(.2+Math.random()*.7);starBox.appendChild(s)}
-const defaults={name:'Sanuuu',intro:'A new year, a little magic, and one person who makes ordinary moments feel special.',letter:"Happy New Yearrr, my Sanuuu. I hope this year brings you peace, love, and all the happiness you deserve. I hope we make more memories, laugh lots, and keep choosing each other through every season. Thank you for making my year so special. Here's to more little moments and beautiful days together. I love youuu. ❤️",ending:'New year, same favourite person. I hope we get a thousand more reasons to smile together.'};
-function openEditor(){document.getElementById('editor').style.display='block';document.getElementById('eName').value=document.getElementById('nameHero').textContent;document.getElementById('eIntro').value=document.getElementById('intro').textContent;document.getElementById('eLetter').value=document.getElementById('letterText').textContent;document.getElementById('eEnding').value=document.getElementById('ending').textContent}
-function closeEditor(){document.getElementById('editor').style.display='none'}
-function saveEdits(){document.getElementById('nameHero').textContent=document.getElementById('eName').value;document.getElementById('intro').textContent=document.getElementById('eIntro').value;document.getElementById('letterText').textContent=document.getElementById('eLetter').value;document.getElementById('ending').textContent=document.getElementById('eEnding').value;localStorage.setItem('sanuSurprise',JSON.stringify({name:eName.value,intro:eIntro.value,letter:eLetter.value,ending:eEnding.value}));closeEditor()}
-function resetEdits(){eName.value=defaults.name;eIntro.value=defaults.intro;eLetter.value=defaults.letter;eEnding.value=defaults.ending}
-try{const saved=JSON.parse(localStorage.getItem('sanuSurprise'));if(saved){nameHero.textContent=saved.name;intro.textContent=saved.intro;letterText.textContent=saved.letter;ending.textContent=saved.ending}}catch(e){}
+const promises = [
+  "I promise to keep choosing honesty, trust and understanding. ❤️",
+  "I promise to listen, support you and make time for the little things. 🫂",
+  "I promise to keep making beautiful memories with you, one day at a time. 🧿"
+];
+
+function startJourney() {
+  const rocket = document.getElementById("rocket");
+  const button = document.getElementById("launchButton");
+  button.disabled = true;
+  rocket.classList.add("launching");
+  fireworksBurst();
+
+  setTimeout(() => {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("main").classList.remove("hidden");
+    window.scrollTo(0, 0);
+    fireworksBurst();
+  }, 2300);
+}
+
+function openPromise(number) {
+  const box = document.getElementById("promiseText");
+  box.textContent = promises[number];
+  box.classList.remove("hidden");
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function showFinal() {
+  document.getElementById("main").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+  window.scrollTo(0, 0);
+  fireworksBurst();
+}
+
+function celebrateAgain() {
+  fireworksBurst();
+}
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function fireworksBurst() {
+  for (let burst = 0; burst < 5; burst++) {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * .65;
+    for (let i = 0; i < 45; i++) {
+      const angle = Math.PI * 2 * i / 45;
+      const speed = 2 + Math.random() * 4;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 70,
+        color: ["#ffb5d5","#ffe6a8","#c9b6ff","#ffffff"][
+          Math.floor(Math.random()*4)
+        ]
+      });
+    }
+  }
+}
+
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles = particles.filter(p => p.life > 0);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .035;
+    p.life--;
+    ctx.globalAlpha = Math.max(0, p.life / 70);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
 </script>
-</body></html>
+
+</body>
+</html>
