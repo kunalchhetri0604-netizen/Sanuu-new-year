@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b24">
+<title>A Little World for Sanu</title>
+<style>
+:root{--bg:#100b24;--pink:#ff8ecb;--lav:#c7a2ff;--white:#fff4fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#382052 0%,#17102d 42%,#090817 100%);color:var(--white);font-family:Georgia,serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 3s infinite ease-in-out alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+main{position:relative;z-index:1}
+section{min-height:100svh;padding:76px 22px;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero{flex-direction:column;gap:20px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#e7c9ff}
+h1{font-size:clamp(42px,10vw,86px);line-height:1.02;margin:8px 0;text-shadow:0 0 32px #e58bff88}
+h2{font-size:clamp(30px,7vw,48px);margin:0 0 18px}
+p{font-size:clamp(16px,3.8vw,19px);line-height:1.7;color:#f0dff6;max-width:650px;margin:10px auto}
+.glow{color:#ffb6df}
+.primary,.editbtn{border:1px solid #f8b6e6aa;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,#e56ab2,#8d62d8);color:white;box-shadow:0 10px 35px #d65ca955}
+.heart-wrap{height:150px;display:grid;place-items:center;perspective:600px}
+.heart{font-size:100px;filter:drop-shadow(0 0 25px #ff6fbb);animation:float 3s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes float{50%{transform:translateY(-16px) rotateY(18deg) rotateX(-8deg)}}
+.scrollhint{font:11px Arial,sans-serif;letter-spacing:.18em;color:#c9b2df;margin-top:30px}
+.panel{width:min(760px,100%);padding:30px 24px;border:1px solid #e8b8ff44;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 25px 80px #0005;backdrop-filter:blur(10px)}
+.memories{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:25px}
+.memory{min-height:155px;padding:20px;border-radius:20px;background:linear-gradient(145deg,#5b356e99,#241a45dd);border:1px solid #e9c1ff44;transform:perspective(600px) rotateX(2deg);box-shadow:0 14px 28px #0004}
+.memory .date{font:11px Arial,sans-serif;letter-spacing:.15em;color:#ffb5dc;text-transform:uppercase}
+.memory h3{font-size:22px;margin:12px 0 8px}
+.memory p{font-size:14px;line-height:1.5;margin:0}
+.envelope{width:min(330px,85vw);height:210px;margin:28px auto;position:relative;perspective:900px;cursor:pointer}
+.envbody{position:absolute;inset:0;background:linear-gradient(135deg,#f6a6d1,#a77ae1);border-radius:12px;box-shadow:0 18px 45px #0006}
+.flap{position:absolute;top:0;left:0;width:100%;height:60%;background:#ffd1e9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
+.letter{position:absolute;left:8%;width:84%;height:85%;bottom:5%;background:#fff8fc;color:#5b365f;border-radius:8px;padding:20px 16px;transition:transform .8s;z-index:2;overflow:auto}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter{transform:translateY(-100px)}
+.letter p{color:#5b365f;font-size:15px;line-height:1.55}
+.tap{font:12px Arial,sans-serif;color:#ead4fa}
+footer{padding:30px;text-align:center;color:#bba7d0;font:11px Arial,sans-serif;letter-spacing:.12em}
+#editor{display:none;position:fixed;inset:0;z-index:20;background:#100b24f5;overflow:auto;padding:24px}
+#editor .panel{margin:30px auto;text-align:left}
+label{display:block;font:12px Arial,sans-serif;color:#e9c9ff;margin:16px 0 6px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #9d79bd;background:#211735;color:white;font:15px Arial,sans-serif}
+textarea{min-height:85px;resize:vertical}
+.editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.secondary{border:1px solid #c9a8e5;border-radius:999px;padding:12px 18px;background:transparent;color:white}
+.edit-open{position:fixed;right:14px;bottom:14px;z-index:10;border:1px solid #ffffff44;background:#211735dd;color:white;border-radius:999px;padding:10px 14px;font:12px Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<main>
+<section class="hero">
+<div class="eyebrow">a tiny universe made just for you</div>
+<div class="heart-wrap"><div class="heart">💗</div></div>
+<h1>For <span class="glow" id="nameHero">Sanuuu</span></h1>
+<p id="intro">A new year, a little magic, and one person who makes ordinary moments feel special.</p>
+<button class="primary" onclick="document.querySelector('#memories').scrollIntoView()">open your little surprise ✨</button>
+<div class="scrollhint">SCROLL DOWN, MY FAVOURITE PERSON ↓</div>
+</section>
+<section id="memories">
+<div class="panel">
+<div class="eyebrow">little pieces of us</div>
+<h2>Our <span class="glow">2026</span> memories</h2>
+<p>Some days become memories before we even realise how precious they are.</p>
+<div class="memories" id="memoryGrid">
+<div class="memory"><div class="date">16 May</div><h3>Our little beginning</h3><p>The day our story started getting closer.</p></div>
+<div class="memory"><div class="date">21 May</div><h3>Our special day</h3><p>The day we became us. A date I'll always keep close.</p></div>
+<div class="memory"><div class="date">9 / 10 June</div><h3>Our first meetup</h3><p>Finally getting to meet and make a memory beyond the chats.</p></div>
+<div class="memory"><div class="date">6 November</div><h3>Café date</h3><p>A little time together, a shared drink, and a day worth remembering.</p></div>
+<div class="memory"><div class="date">13–15 November</div><h3>Concert days</h3><p>Meeting you and spending those lovely days together.</p></div>
+<div class="memory"><div class="date">All year long</div><h3>Every little thing</h3><p>School days, lunch breaks, silly talks, and all our tiny moments.</p></div>
+</div>
+</div>
+</section>
+<section>
+<div class="panel">
+<div class="eyebrow">a little note for you</div>
+<h2>Open when you're ready 💌</h2>
+<p class="tap">tap the envelope to open your letter</p>
+<div class="envelope" id="envelope" onclick="this.classList.toggle('open')">
+<div class="envbody"></div>
+<div class="letter"><p id="letterText">Happy New Yearrr, my Sanuuu. I hope this year brings you peace, love, and all the happiness you deserve. I hope we make more memories, laugh lots, and keep choosing each other through every season. Thank you for making my year so special. Here's to more little moments and beautiful days together. I love youuu. ❤️</p></div>
+<div class="flap"></div>
+</div>
+<p>Made with lots of love <span class="glow">just for you</span> 🧿</p>
+</div>
+</section>
+<section>
+<div class="panel">
+<div class="heart-wrap"><div class="heart">❤️</div></div>
+<h2>Here's to <span class="glow">ussss</span></h2>
+<p id="ending">New year, same favourite person. I hope we get a thousand more reasons to smile together.</p>
+<div class="eyebrow">happy new year · 2027</div>
+</div>
+</section>
+</main>
+<button class="edit-open" onclick="openEditor()">✎ edit this surprise</button>
+<div id="editor">
+<div class="panel">
+<div class="eyebrow">personalise your page</div><h2>Edit your surprise ✨</h2>
+<p style="font-size:14px">Change the words below, then press save. Your edits stay in this browser on this device. To make permanent changes to the file, edit the HTML too.</p>
+<label>Her name</label><input id="eName" value="Sanuuu">
+<label>Opening message</label><textarea id="eIntro">A new year, a little magic, and one person who makes ordinary moments feel special.</textarea>
+<label>Love letter</label><textarea id="eLetter"></textarea>
+<label>Final message</label><textarea id="eEnding"></textarea>
+<div class="editor-actions"><button class="primary" onclick="saveEdits()">save changes</button><button class="secondary" onclick="closeEditor()">close</button><button class="secondary" onclick="resetEdits()">reset text</button></div>
+</div>
+</div>
+<script>
+const starBox=document.getElementById('stars');
+for(let i=0;i<95;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.opacity=(.2+Math.random()*.7);starBox.appendChild(s)}
+const defaults={name:'Sanuuu',intro:'A new year, a little magic, and one person who makes ordinary moments feel special.',letter:"Happy New Yearrr, my Sanuuu. I hope this year brings you peace, love, and all the happiness you deserve. I hope we make more memories, laugh lots, and keep choosing each other through every season. Thank you for making my year so special. Here's to more little moments and beautiful days together. I love youuu. ❤️",ending:'New year, same favourite person. I hope we get a thousand more reasons to smile together.'};
+function openEditor(){document.getElementById('editor').style.display='block';document.getElementById('eName').value=document.getElementById('nameHero').textContent;document.getElementById('eIntro').value=document.getElementById('intro').textContent;document.getElementById('eLetter').value=document.getElementById('letterText').textContent;document.getElementById('eEnding').value=document.getElementById('ending').textContent}
+function closeEditor(){document.getElementById('editor').style.display='none'}
+function saveEdits(){document.getElementById('nameHero').textContent=document.getElementById('eName').value;document.getElementById('intro').textContent=document.getElementById('eIntro').value;document.getElementById('letterText').textContent=document.getElementById('eLetter').value;document.getElementById('ending').textContent=document.getElementById('eEnding').value;localStorage.setItem('sanuSurprise',JSON.stringify({name:eName.value,intro:eIntro.value,letter:eLetter.value,ending:eEnding.value}));closeEditor()}
+function resetEdits(){eName.value=defaults.name;eIntro.value=defaults.intro;eLetter.value=defaults.letter;eEnding.value=defaults.ending}
+try{const saved=JSON.parse(localStorage.getItem('sanuSurprise'));if(saved){nameHero.textContent=saved.name;intro.textContent=saved.intro;letterText.textContent=saved.letter;ending.textContent=saved.ending}}catch(e){}
+</script>
+</body></html>
